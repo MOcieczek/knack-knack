@@ -1,0 +1,1 @@
+{"name": "Knack knack, puk puk", "short_name": "Knack knack", "lang": "sv", "start_url": "/", "scope": "/", "display": "fullscreen", "background_color": "#3f9a63", "theme_color": "#3f9a63", "icons": [{"src": "/icon-180.png", "sizes": "180x180", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}

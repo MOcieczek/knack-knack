@@ -1,0 +1,1 @@
+{"name":"knack-knack","private":true,"type":"module","scripts":{"build":"node icon.mjs"},"dependencies":{"sharp":"^0.33.5"}}
