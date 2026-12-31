@@ -98,14 +98,30 @@ const dogMouth=h=>sprite(200,130,x=>{if(!h)return yes(x,100,22,15,INK,8);P(x,'M5
 const capsule=(p,x0,y0,x1,y1,w)=>{const a=Math.atan2(y1-y0,x1-x0),q=new Path2D();q.arc(x1,y1,w/2,a-Math.PI/2,a+Math.PI/2);q.arc(x0,y0,w/2,a+Math.PI/2,a+Math.PI*1.5);q.closePath();p.addPath(q)};
 const handPic=()=>sprite(640,1500,x=>{const p=new Path2D('M160 470C210 420 450 420 498 500C520 600 505 720 440 800C380 860 270 860 210 800C150 730 134 560 160 470Z');
   for(const f of[[212,500,152,172,98],[293,480,276,92,102],[374,485,404,124,98],[450,520,520,250,86],[214,704,62,500,100],[325,760,325,1400,226]])capsule(p,...f);
-  P(x,p,'#f6bf98',{inside:l=>{l.fillStyle='#f9a68c';for(const [a,b] of[[148,160],[275,80],[406,112],[523,240],[54,490]])l.fill(E(a,b,34,40));}});
+  P(x,p,'#f6bf98');
   K(x,'M158 300Q182 304 206 290M150 238Q172 242 194 230M262 250Q286 256 312 250M262 178Q284 184 308 178M368 268Q394 278 420 274M382 200Q404 208 428 204M462 360Q486 372 508 374M480 304Q500 314 522 314M92 588Q116 580 130 558','#dd8a66',6);
   K(x,'M464 566Q380 540 318 584M196 600Q300 590 392 664M214 622Q296 660 286 776','#dd8a66',6);
   P(x,'M196 912C280 936 370 936 454 912L520 1500H130Z','#2f74bd');P(x,'M186 884C280 912 370 912 464 884C476 908 476 936 464 958C370 984 280 984 186 958C174 936 174 908 186 884Z',CREAM);
   K(x,'M190 1040Q325 1074 462 1040M178 1120Q325 1156 476 1120M168 1200Q325 1238 488 1200M158 1280Q325 1320 500 1280M148 1360Q325 1402 510 1360',CREAM,18)},.95);
 const OCTO='#f283b0';
-const octoHead=()=>sprite(430,440,x=>P(x,'M215 12C330 12 410 96 410 208C410 268 388 306 380 346C374 400 318 428 215 428C112 428 56 400 50 346C42 306 20 268 20 208C20 96 100 12 215 12Z',OCTO));
-const octoArm=()=>sprite(96,350,x=>P(x,'M8 34C8 12 24 6 48 6C72 6 88 12 88 34C88 130 76 236 70 306C66 350 30 350 26 306C20 236 8 130 8 34Z',OCTO));
+// the octopus is one outline: dome, arms and the curved skin between them, so nothing looks stuck on
+const DOME=new Path2D('M215 12C330 12 410 96 410 208C410 262 392 300 382 346C372 392 318 420 215 420C112 420 58 392 48 346C38 300 20 262 20 208C20 96 100 12 215 12Z');
+const ROOTS=[[78,336,.95,318],[118,372,.44,280],[180,388,.14,258],[250,388,-.14,258],[312,372,-.44,280],[352,336,-.95,318]],AN=36;
+const rag=Array.from({length:12},(_,i)=>{const r=seeded(i*37+5);return Array.from({length:AN+1},()=>(r()-.5)*3)});
+const octoDome=()=>sprite(430,440,x=>x.fill(DOME));
+const octoOutline=(q,arms,dome)=>{dome?q.drawImage(dome,0,0,430,440):q.fill(DOME);
+  const A=arms.map(([a,off],i)=>{const [x,y,,len]=ROOTS[i],c=Math.cos(a),s=Math.sin(a),mid=[],L=[],R=[];
+    for(let n=0;n<=AN;n++){const u=n/AN,o=off(u),d=u*len;mid.push([x+o*c-d*s,y+o*s+d*c])}
+    for(let n=0;n<=AN;n++){const [x0,y0]=mid[Math.max(0,n-1)],[x1,y1]=mid[Math.min(AN,n+1)],l=Math.hypot(x1-x0,y1-y0)||1,u=n/AN,w=41-22*u,nx=(y1-y0)/l,ny=-(x1-x0)/l,[mx,my]=mid[n];
+      L.push([mx-nx*(w+rag[i*2][n]),my-ny*(w+rag[i*2][n])]);R.push([mx+nx*(w+rag[i*2+1][n]),my+ny*(w+rag[i*2+1][n])])}
+    q.beginPath();for(const p of L)q.lineTo(...p);for(const p of R.reverse())q.lineTo(...p);q.closePath();q.fill();R.reverse();
+    q.beginPath();q.arc(...mid[AN],19,0,7);q.fill();return{L,R,at:[x,y]}});
+  const skin=(a,b,ra,rb,m)=>{const g=i=>[(a[i][0]+b[i][0])/2,(a[i][1]+b[i][1])/2],[cx,cy]=g(Math.round(m*.3));
+    q.beginPath();q.moveTo(...ra);for(let i=0;i<=m;i++)q.lineTo(...a[i]);q.quadraticCurveTo(cx,cy,...b[m]);for(let i=m;i>=0;i--)q.lineTo(...b[i]);q.lineTo(...rb);q.closePath();q.fill()};
+  for(let i=0;i<5;i++)skin(A[i].R,A[i+1].L,A[i].at,A[i+1].at,i===2?9:12);
+  for(const [side,x,to] of[[A[0].L,24,A[0].at],[A[5].R,406,A[5].at]]){const m=13;q.beginPath();q.moveTo(x,240);q.quadraticCurveTo(x+(x<215?16:-16),322,...side[m]);for(let i=m;i>=0;i--)q.lineTo(...side[i]);q.lineTo(...to);q.lineTo(215,240);q.closePath();q.fill()}};
+const octoSkin=()=>sprite(1000,780,x=>{x.fillStyle=OCTO;x.fillRect(0,0,1000,780);const g=x.createRadialGradient(430,190,40,500,330,420);g.addColorStop(0,'rgba(255,255,255,.2)');g.addColorStop(.6,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(150,20,90,.12)');x.fillStyle=g;x.fillRect(0,0,1000,780)});
+const octoStill=()=>sprite(740,760,x=>layer(x,y=>{y.translate(155,0);y.fillStyle=OCTO;octoOutline(y,[.2,.16,.06,-.06,-.16,-.2].map((a,i)=>[a,u=>Math.sign(a)*(i%5?20:-14)*u*u+Math.sin(i*1.3-u*4.2)*8*u]))}));
 const octoFace=(d,h)=>sprite(330,210,x=>{if(h){K(x,'M36 70Q72 22 108 70M222 70Q258 22 294 70',INK,11)}else{look(x,72,58,46,27,d);look(x,258,58,46,27,d)}rosy(x,52,132,27);rosy(x,278,132,27);
   if(h)P(x,'M126 104C150 114 180 114 204 104C206 146 188 172 165 172C142 172 124 146 126 104Z','#93343a',{inside:l=>{l.fillStyle='#f9a19c';l.fill(E(165,172,30,28))}});else yes(x,165,100,15,INK,8)});
 const reef=x=>{P(x,'M0 1010C300 960 620 1050 900 1020C1200 990 1400 1040 1600 1000L1600 1200L0 1200Z','#b7a2e2');K(x,'M120 1120h.1M260 1160h.1M430 1110h.1M560 1165h.1M700 1120h.1M850 1170h.1M990 1110h.1M1120 1160h.1M1290 1115h.1M1460 1160h.1','#8f78c8',10);
