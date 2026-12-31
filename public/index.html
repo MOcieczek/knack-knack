@@ -23,7 +23,7 @@ body{position:fixed;inset:0;font:16px sans-serif;color:#2f2733;}
 .stage>*,.in>*{position:absolute}
 canvas{display:block;pointer-events:none}
 p span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-p{left:0;width:1000px;margin:0;top:0;height:176px;pointer-events:none}
+p{left:0;width:1000px;margin:0;top:calc(-10px - var(--lift,0px));height:176px;pointer-events:none}
 .hit{border:0;padding:0;background:none;font:inherit;color:inherit;touch-action:none;cursor:pointer;outline-offset:8px}
 .corner{position:absolute;bottom:max(clamp(10px,2vmin,22px),env(safe-area-inset-bottom));width:clamp(76px,11vmin,112px);aspect-ratio:1;z-index:5;touch-action:none}
 .corner canvas{width:100%!important;height:100%!important}
@@ -38,7 +38,7 @@ p{left:0;width:1000px;margin:0;top:0;height:176px;pointer-events:none}
 /* door */
 #hole{left:300px;top:176px;width:400px;height:690px;overflow:hidden;border-radius:200px 200px 0 0/210px 210px 0 0}
 #door{left:300px;top:176px;width:400px;height:690px}
-.way{left:0;top:0;width:1000px;height:900px;transform:scale(.9);transform-origin:500px 866px;pointer-events:none}.way>*{position:absolute}.guest,.guest *{position:absolute}.guest{left:0;top:0;width:400px;height:690px}
+.way{left:0;top:0;width:1000px;height:900px;transform:scale(.86);transform-origin:500px 866px;pointer-events:none}.way>*{position:absolute}.guest,.guest *{position:absolute}.guest{left:0;top:0;width:400px;height:690px}
 /* idle sway */
 .idle{animation:sway var(--d) ease-in-out var(--o) infinite alternate}
 @keyframes sway{from{transform:rotate(calc(var(--r)*-1))}to{transform:rotate(var(--r)) translateY(var(--u))}}
@@ -46,11 +46,12 @@ p{left:0;width:1000px;margin:0;top:0;height:176px;pointer-events:none}
 .page:not(.live) .idle,.page:not(.live) .rattle{animation-play-state:paused}
 .cover{position:absolute;left:50%;bottom:0;width:1600px;height:1200px;transform-origin:50% 100%;transform:translateX(-50%) scale(var(--c));pointer-events:none}.cover>*{position:absolute}
 .face{left:0;top:0;width:1000px;height:900px;pointer-events:none}.face>*{position:absolute}
+.baby{scale:.92}
 /* dog */
 .lean{left:118px;top:296px;width:400px;height:390px;transform-origin:50% 95%;transition:transform .3s ease-out;pointer-events:none}.lean .face{width:400px;height:390px}
 .idle.wag{animation:wag .26s ease-in-out infinite alternate}@keyframes wag{from{transform:rotate(-10deg)}to{transform:rotate(16deg)}}
 /* high five */
-.slap{left:0;top:0;width:1000px;height:900px;transform-origin:50% 100%;pointer-events:none}.slap canvas{transition:opacity .1s}
+.slap{left:0;top:0;width:1000px;height:900px;transform-origin:50% 100%;scale:.95;pointer-events:none}.slap canvas{transition:opacity .1s}
 .five{animation:five .5s ease-out}@keyframes five{0%{transform:none}14%{transform:scale(.93)}42%{transform:scale(1.05)}70%{transform:scale(.985)}100%{transform:none}}
 /* berries */
 .bush{top:188px;width:760px;height:690px;pointer-events:none}.bush>*{position:absolute}.berry{width:165px;height:175px}
